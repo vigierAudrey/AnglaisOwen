@@ -23,6 +23,7 @@ import parent from './screens/parent.js';
 import adventureMap from './adventure/map.js';
 import treasures from './adventure/treasures.js';
 import { questBanner } from './adventure/progress.js';
+import { setupUpdates } from './core/update.js';
 
 initStore(units);
 pickVoices(); // l'accent choisi par le parent est connu maintenant
@@ -60,6 +61,4 @@ register('treasures', treasures);
 
 start();
 
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
+setupUpdates();
