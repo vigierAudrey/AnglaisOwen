@@ -8,6 +8,7 @@ import { randInt } from '../core/util.js';
 import { FACTS } from '../data/facts.js';
 import { say, speak } from './speech.js';
 import { sound } from './sound.js';
+import { linked, parentLogin } from '../core/sync.js';
 
 export const MASCOT = '🐶';
 export const MASCOT_NAME = 'Biscuit';
@@ -129,6 +130,8 @@ export function endSheet(el, { text, mood = 'wow', stars, replay, extra, quest }
 
 /** Petite question pour que seuls les adultes entrent dans l'espace parents. */
 export function parentGate(onSuccess) {
+  // Appareil relié au serveur : le parent se connecte avec son compte (core/sync.js).
+  if (linked()) return parentLogin(onSuccess);
   const a = randInt(12, 19);
   const b = randInt(3, 9);
   const input = h('input', { type: 'number', inputmode: 'numeric', class: 'gate-input', 'aria-label': 'Réponse' });

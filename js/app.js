@@ -1,7 +1,8 @@
 // Point d'entrée : initialise les données, déclare les écrans, démarre.
 
 import { units } from './units/index.js';
-import { initStore } from './core/store.js';
+import { initStore, getState, replaceState, onStoreEvent } from './core/store.js';
+import { startSync, withParentInfo, withHomeLink } from './core/sync.js';
 import { pickVoices } from './ui/speech.js';
 import { register, start } from './core/router.js';
 import home from './screens/home.js';
@@ -26,6 +27,7 @@ import { questBanner } from './adventure/progress.js';
 import { setupUpdates } from './core/update.js';
 
 initStore(units);
+startSync({ app: 'anglais', getState, replaceState, onStoreEvent });
 pickVoices(); // l'accent choisi par le parent est connu maintenant
 
 /** Jeu ou séance lancés depuis la carte du tour du monde : l'étape et son objectif sous l'en-tête. */
@@ -41,7 +43,7 @@ const withQuest = (fn) => (params) => {
   return r;
 };
 
-register('home', home);
+register('home', withHomeLink(home));
 register('unit', unitMenu);
 register('session', withQuest(sessionScreen));
 register('results', results);
@@ -55,7 +57,7 @@ register('cafe', withQuest(cafe));
 register('lab', lab);
 register('parrot', withQuest(parrot));
 register('rewards', rewards);
-register('parent', parent);
+register('parent', withParentInfo(parent));
 register('adventure', adventureMap);
 register('treasures', treasures);
 
